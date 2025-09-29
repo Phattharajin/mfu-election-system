@@ -1,0 +1,53 @@
+
+    /* Custom SweetAlert2 styles */
+.swal2-title {
+    font-size: 1.5rem !important;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.swal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.swal-form-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.swal-form-row label {
+    flex: 0 0 140px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #444;
+}
+
+.swal-form-row input {
+    flex: 1;
+    padding: 8px 10px;
+    font-size: 0.9rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    width: 100%;
+}
+
+@media (max-width: 480px) {
+    .swal-form-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .swal-form-row label {
+        flex: none;
+        margin-bottom: 4px;
+    }
+
+    .swal-form-row input {
+        width: 100%;
+    }
+}
+

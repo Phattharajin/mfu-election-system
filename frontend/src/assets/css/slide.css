@@ -1,0 +1,312 @@
+.no-gap {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* ===== CORE CAROUSEL STYLES ===== */
+.ccarousel {
+    width: 100%;
+    height: 400px;
+    overflow: hidden;
+}
+
+.ccarousel .carousel-item {
+    height: 400px !important;
+}
+
+.ccarousel .carousel-inner,
+.ccarousel .carousel-item {
+    height: 100% !important;
+}
+
+/* Caption */
+.ccarousel .carousel-caption {
+    position: absolute;
+    bottom: 30px;
+    left: 30px;
+    right: 30px;
+    color: white;
+    font-size: 1.2rem;
+    padding: 1rem;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem; /* เว้นช่องว่างระหว่างบรรทัดนิดหน่อย */
+    max-height: 60%; /* จำกัดความสูงไม่ให้ล้น */
+    overflow-y: auto; /* หากเนื้อหายาวเกิน ให้แสดง scroll */
+}
+/* กำหนดขนาด textarea ให้อยู่ในกรอบ */
+.ccarousel .carousel-caption textarea {
+    resize: vertical;
+    min-height: 60px;
+}
+
+.edit-btn {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    z-index: 10;
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    font-weight: 700;
+    color: black;
+    background-color: white; /* สีแดงสด */
+    border: none;
+    border-radius: 6px;
+    box-shadow: 0 4px 8px rgba(211, 47, 47, 0.7);
+    cursor: pointer;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.edit-btn:hover {
+    background-color: black;
+    color: white;
+    box-shadow: 0 6px 12px rgba(183, 28, 28, 0.8);
+}
+
+/* ปรับ .carousel-item ให้เป็น relative (ถ้ายังไม่ตั้ง) */
+.ccarousel .carousel-item {
+    position: relative;
+}
+
+/* Indicators */
+.ccarousel .carousel-indicators {
+    position: absolute;
+    bottom: 15px;
+    z-index: 3;
+    margin: 0;
+    padding: 0;
+}
+
+/* Arrows */
+.ccarousel .carousel-control-prev,
+.ccarousel .carousel-control-next {
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+}
+
+/* ===== RESPONSIVE ===== */
+
+/* 💡 ช่วง 850px - 1024px: notebook และแท็บเล็ตแนวนอน */
+@media (min-width: 850px) and (max-width: 1024px) {
+    .ccarousel {
+        height: 380px;
+    }
+    .ccarousel .carousel-caption {
+        font-size: 1.1rem;
+        bottom: 25px;
+    }
+}
+
+/* 💡 แท็บเล็ตทั่วไป */
+@media (min-width: 600px) and (max-width: 849px) {
+    .ccarousel {
+        height: 340px;
+    }
+    .ccarousel .carousel-caption {
+        font-size: 1rem;
+        bottom: 20px;
+        left: 20px;
+        right: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .ccarousel {
+        height: auto;
+        min-height: 320px;
+        max-height: none;
+    }
+    .ccarousel .carousel-item {
+        height: 320px !important;
+    }
+    .ccarousel .carousel-item img {
+        height: 320px;
+    }
+    .ccarousel .carousel-caption {
+        font-size: 1rem;
+        padding: 0.5rem 1rem;
+    }
+}
+@media (max-width: 480px) {
+    .carousel-caption {
+        font-size: 0.9rem;
+        bottom: 10px;
+        left: 10px;
+        right: 10px;
+        padding: 0.5rem;
+    }
+
+    .carousel-caption h3 {
+        font-size: 1rem;
+    }
+
+    .carousel-caption p {
+        font-size: 0.85rem;
+    }
+
+    .carousel-caption .custom-btn {
+        font-size: 0.8rem;
+        padding: 4px 12px;
+        min-width: 100px;
+    }
+}
+
+
+.custom-carousel {
+    max-height: 400px;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.carousel-item-img {
+    width: 100% !important;
+    height: 400px !important;
+    object-fit: cover !important;
+}
+
+
+.custom-caption {
+    background: rgba(0, 0, 0, 0.5);
+    padding: 1.2rem;
+    border-radius: 8px;
+    max-width: 500px;
+}
+
+.custom-caption h5,
+.custom-caption p {
+    color: #fff;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    background-color: rgba(0, 0, 0, 0.5);
+    border-radius: 50%;
+    padding: 1rem;
+}
+.carousel-caption .custom-btn {
+    font-size: 0.9rem;
+    padding: 6px 16px;
+    border: 2px solid white;
+    background-color: transparent;
+    color: white;
+    border-radius: 20px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-block;
+    min-width: 120px;
+    text-align: center;
+}
+
+.carousel-caption .custom-btn:hover {
+    background-color: white;
+    color: #000;
+}
+
+.preview-image {
+    width: 50%;
+    max-height: 100px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* Modal styles */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.modal-content {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    width: 500px;
+    max-width: 90vw;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.modal-buttons {
+    margin-top: 1rem;
+    text-align: right;
+}
+.slide-wrapper {
+    position: relative;
+}
+.slide-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4); /* 👈 ปรับค่าทึบได้ */
+    z-index: 1;
+}
+.swal2-container {
+    z-index: 99999 !important;
+}
+@media (max-width: 576px) {
+    .ccarousel .carousel-caption {
+        top: 50% !important;
+        left: 50% !important;
+        bottom: auto !important;
+        right: auto !important;
+        transform: translate(-50%, -50%) !important;
+        font-size: 0.85rem;
+        padding: 0.75rem 0.75rem !important;
+        max-height: 70%;
+        overflow-y: auto;
+        background: none !important;  /* ✅ เอาพื้นหลังทึบออก */
+        border-radius: 0;
+        text-align: center;
+    }
+
+    .carousel-caption h3 {
+        font-size: 1rem;
+        margin-bottom: 0.4rem;
+    }
+
+    .carousel-caption p {
+        font-size: 0.85rem;
+        margin-bottom: 0.4rem;
+    }
+
+    .carousel-caption .custom-btn {
+        font-size: 0.8rem;
+        padding: 4px 12px;
+        width: 120px;          /* ✅ เท่ากันกับ Edit */
+        min-width: 100px;
+        max-width: 150px;
+        margin: 0 auto;
+        display: inline-block;
+    }
+
+    .carousel-caption .edit-btn {
+        position: static !important;
+        justify-content: center;
+        margin: 0.25rem auto 0 auto;  /* ✅ ตรงนี้เปลี่ยน */
+        font-size: 0.8rem;
+        padding: 4px 12px;
+        background-color: white;
+        color: black;
+        border-radius: 6px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+        width: 30px;
+        min-width: 50px;
+        max-width: 100px;
+        text-align: center;
+        display: inline-block;
+    }
+
+}

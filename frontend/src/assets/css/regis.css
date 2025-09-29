@@ -1,0 +1,12 @@
+.is-invalid {
+    border: 1px solid #dc3545 !important;
+    border-radius: 0.375rem;
+}
+.toast-soft-green .toast-header {
+    background-color: #e7f7ec !important;
+    color: #2e7d32 !important;
+}
+.toast-soft-green .toast-body {
+    background-color: #f2fdf6 !important;
+    color: #2e7d32 !important;
+}
