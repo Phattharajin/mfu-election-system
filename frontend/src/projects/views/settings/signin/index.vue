@@ -60,7 +60,7 @@
 import { mapActions, mapState } from 'vuex';
 import '@/assets/css/login.css';
 
-const G_CLIENT_ID = '636144319449-9vcoooh1trtkjb57q8bnj8ibpslfekqj.apps.googleusercontent.com';
+const G_CLIENT_ID = '225788483142-8pkg8on8nh60ao83ve33ff3lflv2ccvo.apps.googleusercontent.com';
 
 export default {
   name: 'LoginPage',
