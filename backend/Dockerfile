@@ -1,28 +1,19 @@
-# ---------- Stage 1: deps ----------
-FROM node:20-bookworm-slim AS deps
+# -------- Build stage (install deps) --------
+FROM node:20-alpine AS deps
 WORKDIR /app
-ENV NODE_ENV=production
+# ติดตั้ง dependency แบบ reproducible
 COPY package*.json ./
-RUN --mount=type=cache,target=/root/.npm npm ci --omit=dev
+RUN npm ci --only=production
 
-# ---------- Stage 2: runtime ----------
-FROM node:20-bookworm-slim AS runner
-WORKDIR /app
+# -------- Runtime stage --------
+FROM node:20-alpine AS runner
 ENV NODE_ENV=production
-ENV PORT=8020
-# (Don’t bake secrets into image, keep them in .env)
-
-# small tools
-RUN apt-get update && apt-get install -y --no-install-recommends dumb-init ca-certificates curl \
-  && rm -rf /var/lib/apt/lists/*
-
-# copy node_modules and source
+WORKDIR /app
+# คัดลอก node_modules ที่ติดตั้งแล้ว
 COPY --from=deps /app/node_modules ./node_modules
+# คัดลอกซอร์สทั้งหมด (ปรับให้ตรงกับโปรเจ็กต์)
 COPY . .
-
+# เปิดพอร์ตแอป (ภายในคอนเทนเนอร์)
 EXPOSE 8020
-
-HEALTHCHECK --interval=30s --timeout=5s --retries=3 \
-  CMD curl -fsS http://127.0.0.1:8020/api/v1/healthz || exit 1
-
-CMD ["dumb-init", "node", "-r", "dotenv/config", "server.js"]
+# เริ่มแอป (ปรับคำสั่งถ้าใช้ไฟล์อื่นแทน server.js)
+CMD ["node", "server.js"]

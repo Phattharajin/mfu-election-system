@@ -1,37 +1,42 @@
-// backend/config/config.js
+// config/index.js
 require('dotenv').config();
 
-const def = (v, fallback) => (v === undefined || v === '' ? fallback : v);
-const defNum = (v, fallback) => {
-    const n = Number(v);
-    return Number.isFinite(n) ? n : fallback;
+const toInt = (val, dflt) => {
+    const n = parseInt(val, 10);
+    return Number.isFinite(n) ? n : dflt;
 };
 
-const host = def(process.env.HOST, '0.0.0.0');
-const port = defNum(process.env.PORT, 8020);
-const basePath = def(process.env.BASE_PATH, '/api/v1');
+// ถ้าไม่ได้กำหนด BASE_SERVER_URL ให้คำนวณจาก host/port อัตโนมัติ
+const host = process.env.HOST || '127.0.0.1';
+const port = toInt(process.env.PORT, 8081);
+const baseServerUrl = process.env.BASE_SERVER_URL || `http://${host}:${port}`;
 
-const publicOrigin   = def(process.env.PUBLIC_ORIGIN, 'http://localhost:8010');
-const apiExternalUrl = def(process.env.API_EXTERNAL_URL, `${publicOrigin}${basePath}`);
-
-// Note: 0.0.0.0 is for binding; use localhost or your domain for external links.
-const baseServerUrl  = def(process.env.BASE_SERVER_URL, `http://localhost:${port}`);
-
-module.exports = {
+const config = {
     host,
     port,
-    basePath,
-    publicOrigin,
-    apiExternalUrl,
+    basePath: process.env.BASE_PATH || '/api/v1',
     baseServerUrl,
 
-    corsOrigin: def(process.env.CORS_ORIGIN, publicOrigin),
+    // สำคัญ: ต้องมีค่าแน่ ๆ
+    mongoURI: process.env.MONGODB || 'mongodb://ecandidate:u6ej3hqqsbALfhHcJWK6wZKAVWrJBm9U@192.168.10.247:27017,192.168.10.108:27017,192.168.10.111:27017/E-Candidate?authSource=E-Candidate&replicaSet=rs0',
 
-    // Set a sane default; adjust to your environment
-    mongoURI: def(process.env.MONGODB, 'mongodb://127.0.0.1:27017/appdb'),
-
-    timeout: defNum(process.env.TIMEOUT, 15000),
-    tokenLength: defNum(process.env.TOKENLENGTH, 6),
-    tokenExpireMinutes: defNum(process.env.TOKENEXPIRED, 15),
-    transactionExpireMinutes: defNum(process.env.TRANSACTIONEXPIRED, 10),
+    // ตั้งค่า default ปลอดภัย ถ้า .env ไม่มีค่า
+    timeout: toInt(process.env.TIMEOUT, 5000),                 // ms
+    tokenLength: toInt(process.env.TOKENLENGTH, 32),
+    tokenExpireMinutes: toInt(process.env.TOKENEXPIRED, 60),   // 60 นาที
+    transactionExpireMinutes: toInt(process.env.TRANSACTIONEXPIRED, 15),
 };
+
+// แนะนำให้ log ตรวจสอบ (อย่าล็อกสิ่งลับ)
+if (process.env.DEBUG_CONFIG === 'true') {
+    console.log('[CONFIG]', {
+        host: config.host,
+        port: config.port,
+        basePath: config.basePath,
+        baseServerUrl: config.baseServerUrl,
+        mongoURI_preview: config.mongoURI.replace(/\/\/.*@/, '//***:***@'), // mask user:pass ถ้ามี
+        timeout: config.timeout,
+    });
+}
+
+module.exports = config;

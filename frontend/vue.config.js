@@ -1,20 +1,21 @@
+// vue.config.js
 module.exports = {
-  lintOnSave: false,
-  runtimeCompiler: true,
-  devServer: {
-    host: '0.0.0.0',       // Accept connections from LAN (e.g. 192.168.1.x)
-    port: 8080,
-    disableHostCheck: true, // Allows access from any hostname (deprecated but works)
-    headers: {
-      'Access-Control-Allow-Origin': '*'
-    }
-  },
-  configureWebpack: {
-    resolve: {
-      symlinks: false
-    }
-  },
-  transpileDependencies: [
-    '@coreui/utils'
-  ]
-}
+    lintOnSave: false,
+    runtimeCompiler: true,
+
+    devServer: {
+        host: '0.0.0.0',
+        port: 8081,
+        disableHostCheck: true,                 // ✅ ใช้กับ webpack-dev-server v3
+        headers: { 'Access-Control-Allow-Origin': '*' },
+
+        // ชี้ proxy ไป backend (แก้ target ให้ตรงของคุณ)
+        proxy: {
+            '^/api':     { target: 'http://127.0.0.1:8082', changeOrigin: true },
+            '^/uploads': { target: 'http://127.0.0.1:8082', changeOrigin: true },
+        },
+    },
+
+    configureWebpack: { resolve: { symlinks: false } },
+    transpileDependencies: ['@coreui/utils'],
+};

@@ -1,26 +1,37 @@
 version: "3.9"
+
 services:
   backend:
     build:
       context: ./backend
+      dockerfile: Dockerfile.prod
+    container_name: election-backend
     env_file:
       - ./backend/.env
+    environment:
+      - NODE_ENV=production
+      # บังคับให้แอปรันที่พอร์ต 8020 (ถ้าโค้ดอิง PORT)
+      - PORT=8020
     ports:
       - "8020:8020"
     restart: unless-stopped
-    healthcheck:
-      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8020/api/v1/healthz"]
-      interval: 30s
-      timeout: 5s
-      retries: 3
+    networks:
+      - appnet
 
   frontend:
     build:
       context: ./frontend
+      dockerfile: Dockerfile.prod
+    container_name: election-frontend
+    # map host:8010 -> nginx:80
     ports:
-      - "80:80"
-      - "8010:80"   # optional extra port
+      - "8010:80"
     depends_on:
-      backend:
-        condition: service_healthy
+      - backend
     restart: unless-stopped
+    networks:
+      - appnet
+
+networks:
+  appnet:
+    driver: bridge

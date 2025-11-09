@@ -1,12 +1,17 @@
-FROM node:20-bookworm-slim AS build
+# -------- Build stage --------
+FROM node:20-alpine AS build
 WORKDIR /app
 COPY package*.json ./
-RUN --mount=type=cache,target=/root/.npm npm ci
+RUN npm ci
 COPY . .
+# สร้างไฟล์โปรดักชัน
 RUN npm run build
 
-FROM nginx:1.25-alpine
-COPY ./nginx.conf /etc/nginx/conf.d/default.conf
+# -------- Serve stage --------
+FROM nginx:alpine
+# คัดลอกไฟล์ build ไปยัง root ของ nginx
 COPY --from=build /app/dist /usr/share/nginx/html
+# คอนฟิก nginx (ด้านล่าง)
+COPY nginx.conf /etc/nginx/conf.d/default.conf
 EXPOSE 80
-HEALTHCHECK CMD wget -qO- http://127.0.0.1/ >/dev/null || exit 1
+CMD ["nginx", "-g", "daemon off;"]
