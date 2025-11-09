@@ -1,0 +1,88 @@
+
+.login-page {
+    background-image: url("~@/assets/poster/background_login.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(4px);
+    z-index: 1;
+}
+
+.login-box {
+    position: relative;
+    z-index: 2;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 1rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(6px);
+    text-align: center;
+}
+
+.small-card {
+    width: 280px;
+    padding: 2rem 1.5rem;
+    margin: 1rem;
+}
+
+.logo {
+    width: 60px;
+    height: auto;
+}
+
+.login-title {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #333;
+}
+
+.google-btn-container {
+    display: flex;
+    justify-content: center;
+}
+
+@media (min-width: 1200px) {
+    .small-card {
+        width: 400px;
+        padding: 2.5rem;
+    }
+
+    .logo {
+        width: 60px;
+    }
+
+    .login-title {
+        font-size: 26px;
+    }
+}
+
+.system-title {
+    z-index: 2;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.title-gradient {
+    font-size: 2.5rem;
+    font-weight: 900;
+    background: linear-gradient(to right, #c62828, #ef6c00, #000000);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline;
+}
+

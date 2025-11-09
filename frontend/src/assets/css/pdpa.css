@@ -1,0 +1,101 @@
+
+.pdpa-title {
+    font-size: 1.75rem;
+    font-weight: bold;
+    color: #333;
+}
+
+.custom-radio-label {
+    display: flex;
+    margin-right: 10px;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+    white-space: normal;
+    flex-wrap: wrap;
+    overflow: visible;
+    text-overflow: clip;
+}
+
+.radio-text {
+    white-space: nowrap;
+    font-size: 1rem;
+    color: blue;
+}
+
+@media (max-width: 767px) {
+    .custom-radio-label {
+        white-space: normal;
+        flex-wrap: nowrap;
+    }
+
+    .radio-text {
+        max-width: 100%;
+    }
+}
+
+@media (min-width: 576px) {
+    .custom-radio-label {
+        white-space: normal;
+        flex-wrap: nowrap;
+    }
+
+    .radio-text {
+        max-width: 100%;
+    }
+}
+
+.custom-radio-input {
+    display: none;
+    margin: 0;
+}
+
+.custom-radio-check {
+    width: 24px;
+    height: 24px;
+    border: 2px solid #C39434;
+    border-radius: 50%;
+    position: relative;
+}
+
+.custom-radio-input:checked + .custom-radio-check::after {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 12px;
+    height: 12px;
+    background-color: #C39434;
+    border-radius: 50%;
+}
+
+.submit-btn {
+    background-color: gray;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: not-allowed;
+    transition: background-color 0.3s ease;
+    min-width: 50px;
+}
+
+.submit-btn.active {
+    background-color: #C39434;
+    cursor: pointer;
+}
+
+.submit-btn.active:hover {
+    background-color: #a67c2b;
+}
+
+.pdpa-image {
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    margin: 0 auto;
+    display: block;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    object-fit: contain;
+}

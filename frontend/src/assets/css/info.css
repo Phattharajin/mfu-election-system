@@ -1,0 +1,250 @@
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 270px));
+    gap: 1rem;
+    justify-content: center;
+    box-sizing: border-box;
+}
+.grid-card {
+    width: 270px;
+}
+
+@media (max-width: 1200px) {
+    .grid-container {
+        grid-template-columns: repeat(auto-fit, minmax(270px, 270px));
+    }
+}
+
+@media (max-width: 768px) {
+    .grid-container {
+        grid-template-columns: 1fr;
+        justify-content: center;
+        max-width: 270px;
+
+        /* เพิ่มบรรทัดนี้ */
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+.custom-select-arrow {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg width='20' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M4 6L8 10L12 6' stroke='%23333' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1rem;
+    padding-right: 3rem;
+    min-width: 280px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.policy-html img {
+    width: 60%;
+    height: 60%;
+    object-fit: cover;
+    display: block;
+    margin: 0.5rem auto;
+    border-radius: 0.5rem;
+}
+
+@media (max-width: 400px) {
+    .grid-container {
+        grid-template-columns: 1fr;
+        justify-content: center;
+        max-width: 270px;
+
+        /* เพิ่มบรรทัดนี้ */
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+/* style การ์ดที่เลือก */
+.selected-card {
+    border: 2px solid #28a745 !important;
+    background-color: #e6fff0;
+    box-shadow: 0 0 10px rgba(40, 167, 69, 0.4);
+    position: relative;
+    transition: all 0.2s ease-in-out;
+}
+
+.selected-check {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 1.5rem;
+    color: #28a745;
+}
+
+/* style ปุ่มนโยบาย */
+.candidate-policy-btn {
+    color: white !important;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.candidate-policy-btn:hover {
+    background-color: #d48806 !important;
+    transform: scale(1.05);
+    box-shadow: 0 4px 10px rgba(212, 136, 6, 0.6);
+}
+
+/* Modal style */
+.custom-modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.custom-modal-box {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    max-width: 600px;
+    width: 90%;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    animation: fadeIn 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.custom-modal-box p {
+    font-size: 1.2rem;
+}
+
+.custom-modal-box h4 {
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-align: center;
+}
+
+.custom-modal-box button {
+    min-width: 100px;
+}
+
+/* form-select style */
+.form-select {
+    border: 1px solid #ced4da;
+    background-color: #fff;
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1rem;
+    padding-right: 2.5rem; /* เผื่อพื้นที่ไอคอนลูกศร */
+    border-radius: 9999px; /* ให้เป็น pill shape */
+    transition: border-color 0.2s ease;
+}
+
+.form-select:focus {
+    border-color: #0d6efd;
+    outline: none;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+.vote-container {
+    margin-top: 8px; /* ลดระยะห่างด้านบนตามต้องการ */
+}
+.policy-html {
+    white-space: pre-wrap;
+    line-height: 1.6;
+    font-size: 1rem;
+    color: #333;
+}
+
+.policy-html p {
+    margin-bottom: 1rem;
+}
+
+.policy-html ul,
+.policy-html ol {
+    padding-left: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.policy-html li {
+    margin-bottom: 0.5rem;
+}
+
+.policy-html strong {
+    font-weight: bold;
+}
+@media (max-width: 576px) {
+    .responsive-label {
+        width: 100%;
+        text-align: center;
+    }
+}
+.card-number {
+    position: absolute;
+    top: 10px;
+    left: 15px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    color: #6c757d; /* muted gray */
+}
+
+.small-text {
+    font-size: 0.75rem; /* หรือขนาดอื่นที่ต้องการ */
+}
+
+
+.image-wrapper {
+    position: relative;
+    width: 200px;
+    height: 250px;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    overflow: hidden; /* ป้องกันล้น */
+}
+
+.candidate-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0; /* ไม่เอาขอบมน */
+    display: block;
+}
+
+.card-number-bottom {
+    position: absolute;
+    bottom: 0px;  /* ✅ ตรงมุมล่าง */
+    left: -10px;    /* ✅ ขอบล้นซ้าย */
+    background:white;
+    color: red;
+    font-weight: bold;
+    font-size: 2rem;
+    padding: 10px;
+    border: 2px solid gray;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+.card-number-bottom .small-text {
+    font-size: 0.8rem;
+    margin-right: 4px;
+}
+
